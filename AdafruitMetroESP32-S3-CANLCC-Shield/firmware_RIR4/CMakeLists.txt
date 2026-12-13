@@ -13,7 +13,7 @@ if (IDF_VERSION_MAJOR EQUAL 4 AND IDF_VERSION_MINOR LESS 2)
 endif()
 
 set(SUPPORTED_TARGETS esp32s3)
-project(AdafruitMetroESP32)
+project(AdafruitMetroESP32_RIR4)
 
 ###############################################################################
 # Switch from GNU++11 to GNU++14

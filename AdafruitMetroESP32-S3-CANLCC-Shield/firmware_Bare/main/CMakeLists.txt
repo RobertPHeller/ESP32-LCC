@@ -8,7 +8,7 @@
 #  Author        : $Author$
 #  Created By    : Robert Heller
 #  Created       : Wed Apr 17 09:01:52 2024
-#  Last Modified : <261021.0807>
+#  Last Modified : <261213.1437>
 #
 #  Description	
 #
@@ -57,7 +57,6 @@ set(deps
     HealthMonitor
     RebootHelpers
     WiFiManager
-    Azatrax
     json
     esp_timer
 )

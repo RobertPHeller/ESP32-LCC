@@ -8,7 +8,7 @@
 //  Author        : $Author$
 //  Created By    : Robert Heller
 //  Created       : Tue Oct 20 11:48:50 2026
-//  Last Modified : <261213.1343>
+//  Last Modified : <261213.1530>
 //
 //  Description	
 //
@@ -49,25 +49,7 @@ static const char rcsid[] = "@(#) : $Id$";
 
 #include "sdkconfig.h"
 #include "cdi.hxx"
-#ifdef CONFIG_LOWRESCROSSING
-#ifdef CONFIG_RIR4ADDRESS2
-#define SW_MODE "LR2RIR4"
-#else
-#define SW_MODE "LR1RIR4"
-#endif
-#elif defined(CONFIG_STANDARDRESCROSSING)
-#ifdef CONFIG_RIR4ADDRESS2
-#define SW_MODE "SR2RIR4"
-#else
-#define SW_MODE "SR1RIR4"
-#endif
-#else
-#ifdef CONFIG_RIR4ADDRESS2
-#define SW_MODE "RD2RIR4"
-#else
-#define SW_MODE "RD1RIR4"
-#endif
-#endif
+#define SW_MODE "Bare"
 
 #include "cdidata.hxx"
 #include "DelayRebootHelper.hxx"
@@ -119,8 +101,6 @@ OVERRIDE_CONST(num_memory_spaces, 6);
 
 AdafruitMetroESP32::ConfigDef cfg(0);
 Esp32HardwareTwai twai(CONFIG_TWAI_RX_PIN, CONFIG_TWAI_TX_PIN);
-
-#endif
 
 
 namespace openlcb
@@ -285,22 +265,6 @@ void FactoryResetHelper::factory_reset(int fd)
     // set the name of the node to the SNIP model name
     cfg.userinfo().name().write(fd, openlcb::SNIP_STATIC_DATA.model_name);
     cfg.userinfo().description().write(fd, "");
-    for (int i=0; i < NUM_DETECTORS; i++)
-    {
-        cfg.seg().azatraxrir4().detectors().entry(i).description().write(fd,"");
-        CDI_FACTORY_RESET(cfg.seg().azatraxrir4().detectors().entry(i).threshold);
-#ifdef RIR4ADDRESS2
-        cfg.seg().azatraxrir4_2().detectors().entry(i).description().write(fd,"");
-        CDI_FACTORY_RESET(cfg.seg().azatraxrir4_2().detectors().entry(i).threshold);
-#endif
-    }
-    for (int i=0; i < NUM_STOPWATCH; i++)
-    {
-        cfg.seg().azatraxrir4().stopwatches().entry(i).description().write(fd,"");
-#ifdef RIR4ADDRESS2
-        cfg.seg().azatraxrir4_2().stopwatches().entry(i).description().write(fd,"");
-#endif
-    }
 }
 
 }
@@ -326,12 +290,6 @@ void app_main()
     bool run_bootloader = false;
     bool cleanup_config_tree = false;
     GpioInit::hw_init();
-    i2c.hw_init(CONFIG_SDA_PIN,CONFIG_SCL_PIN,400000,I2C_NUM_0);
-    
-    rir4.begin("/dev/i2c0");
-#ifdef CONFIG_RIR4ADDRESS2
-    rir4_2.begin("/dev/i2c0");
-#endif
     
     nvsmanager::NvsManager nvs;
     nvs.init(reset_reason);

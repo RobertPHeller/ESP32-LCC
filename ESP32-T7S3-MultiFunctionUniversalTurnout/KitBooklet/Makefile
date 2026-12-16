@@ -8,7 +8,7 @@
 #  Author        : $Author$
 #  Created By    : Robert Heller
 #  Created       : Sat Mar 4 08:32:49 2023
-#  Last Modified : <230711.0924>
+#  Last Modified : <261216.1637>
 #
 #  Description	
 #
@@ -50,7 +50,7 @@ GS=/usr/bin/gs
 
 all: ESP32-T7S3-MultiFunctionUniversalTurnoutBooklet.pdf
 
-insert: ESP32-T7S3-MultiFunctionUniversalTurnoutBooklet_4up.pdf
+insert: ESP32-T7S3-MultiFunctionUniversalTurnoutBooklet-book.pdf 
 
 TEXS=ESP32-T7S3-MultiFunctionUniversalTurnoutBooklet.tex Assembly.tex \
 	Downloadables.tex GeneralWiring.tex ApplNote_Siding.tex \

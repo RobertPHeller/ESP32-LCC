@@ -8,7 +8,7 @@
 #  Author        : $Author$
 #  Created By    : Robert Heller
 #  Created       : Fri Dec 18 11:59:23 2026
-#  Last Modified : <261218.1424>
+#  Last Modified : <261218.1708>
 #
 #  Description	
 #
@@ -44,7 +44,7 @@
 
 
 file(GLOB SOURCES "${CMAKE_CURRENT_SOURCE_DIR}/../main/*.hxx"
-		  "${CMAKE_CURRENT_SOURCE_DIR}/kitbooklet.h" "Revision.h"
+		  "${CMAKE_CURRENT_SOURCE_DIR}/kitbooklet.h"
 		  "${CMAKE_CURRENT_SOURCE_DIR}/../main/*.cpp"
 		  "${CMAKE_CURRENT_SOURCE_DIR}/../components/Config/include/*.hxx"
 		  "${CMAKE_CURRENT_SOURCE_DIR}/../../../CommonComponents/NVSManager/*.cpp"
@@ -62,16 +62,15 @@ idf_build_get_property(PROJECTNUMBER PROJECT_VER)
 
 add_custom_command(OUTPUT Doxyfile
 		   DEPENDS Doxyfile.in 
-		   COMMAND ${CMAKE_CURRENT_SOURCE_DIR}/configdox.sh ${PROJECTNAME} ${PROJECTNUMBER} Doxyfile ${CMAKE_CURRENT_SOURCE_DIR}/Doxyfile.in)
+		   COMMAND sed -e 's/@PROJECTNAME@/${PROJECTNAME}/g' -e 's/@PROJECTNUMBER@/${PROJECTNUMBER}/g' -e 's|@SRCDIR@|${CMAKE_CURRENT_SOURCE_DIR}|g' >Doxyfile <${CMAKE_CURRENT_SOURCE_DIR}/Doxyfile.in)
 
 add_custom_command(OUTPUT Doxyfile.kit
 		   DEPENDS Doxyfile.kit.in
-		   COMMAND ${CMAKE_CURRENT_SOURCE_DIR}/configdox.sh ${PROJECTNAME} ${PROJECTNUMBER} Doxyfile.kit ${CMAKE_CURRENT_SOURCE_DIR}/Doxyfile.kit.in)
+		   COMMAND sed -e 's/@PROJECTNAME@/${PROJECTNAME}/g' -e 's/@PROJECTNUMBER@/${PROJECTNUMBER}/g' -e 's|@SRCDIR@|${CMAKE_CURRENT_SOURCE_DIR}|g' >Doxyfile.kit <${CMAKE_CURRENT_SOURCE_DIR}/Doxyfile.kit.in)
 
-add_custom_command(OUTPUT Revision.h
+add_custom_target(Revision.h 
 		   DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/../components/Config/include/Revision.hxxout
-		   COMMAND ${CMAKE_CURRENT_SOURCE_DIR}/revision.sh ${CMAKE_CURRENT_SOURCE_DIR}/../components/Config/include/Revision.hxxout Revision.h
-		   )
+		   COMMAND ${CMAKE_CURRENT_SOURCE_DIR}/revision.sh ${CMAKE_CURRENT_SOURCE_DIR}/../components/Config/include/Revision.hxxout Revision.h)
 
 add_custom_command(OUTPUT header.tex
 		   DEPENDS Doxyfile.kit Doxyfile ${CMAKE_CURRENT_SOURCE_DIR}/header.sed
@@ -79,7 +78,7 @@ add_custom_command(OUTPUT header.tex
 		   )
 
 add_custom_command(OUTPUT html/index.html latex/refman.tex
-		   DEPENDS Doxyfile ${SOURCES} header.tex
+		   DEPENDS Doxyfile ${SOURCES} Revision.h header.tex
 		   COMMAND ${CMAKE_CURRENT_SOURCE_DIR}/doxy1.sh
 		  )
 
@@ -89,7 +88,7 @@ add_custom_command(OUTPUT UserManual.pdf
 		  )
 
 add_custom_command(OUTPUT latex2/refman.tex
-		   DEPENDS Doxyfile.kit ${SOURCES} header.tex 
+		   DEPENDS Doxyfile.kit ${SOURCES} Revision.h header.tex 
 		   COMMAND ${CMAKE_CURRENT_SOURCE_DIR}/doxy2.sh
 		  )
 

@@ -1,0 +1,102 @@
+##-*- makefile -*-############################################################
+#
+#  System        : 
+#  Module        : 
+#  Object Name   : $RCSfile$
+#  Revision      : $Revision$
+#  Date          : $Date$
+#  Author        : $Author$
+#  Created By    : Robert Heller
+#  Created       : Fri Dec 18 11:59:23 2026
+#  Last Modified : <261218.1424>
+#
+#  Description	
+#
+#  Notes
+#
+#  History
+#	
+#  $Log$
+#
+##############################################################################
+#
+#    Copyright (C) 2026  Robert Heller D/B/A Deepwoods Software
+#			51 Locke Hill Road
+#			Wendell, MA 01379-9728
+#
+#    This program is free software; you can redistribute it and/or modify
+#    it under the terms of the GNU General Public License as published by
+#    the Free Software Foundation; either version 2 of the License, or
+#    (at your option) any later version.
+#
+#    This program is distributed in the hope that it will be useful,
+#    but WITHOUT ANY WARRANTY; without even the implied warranty of
+#    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+#    GNU General Public License for more details.
+#
+#    You should have received a copy of the GNU General Public License
+#    along with this program; if not, write to the Free Software
+#    Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
+#
+# 
+#
+##############################################################################
+
+
+file(GLOB SOURCES "${CMAKE_CURRENT_SOURCE_DIR}/../main/*.hxx"
+		  "${CMAKE_CURRENT_SOURCE_DIR}/kitbooklet.h" "Revision.h"
+		  "${CMAKE_CURRENT_SOURCE_DIR}/../main/*.cpp"
+		  "${CMAKE_CURRENT_SOURCE_DIR}/../components/Config/include/*.hxx"
+		  "${CMAKE_CURRENT_SOURCE_DIR}/../../../CommonComponents/NVSManager/*.cpp"
+		  "${CMAKE_CURRENT_SOURCE_DIR}/../../../CommonComponents/NVSManager/include/*.hxx"
+		  "${CMAKE_CURRENT_SOURCE_DIR}/../../../CommonComponents/FS/*.cpp"
+		  "${CMAKE_CURRENT_SOURCE_DIR}/../../../CommonComponents/FS/include/*.hxx"
+		  "${CMAKE_CURRENT_SOURCE_DIR}/../../../CommonComponents/HealthMonitor/*.cpp"
+		  "${CMAKE_CURRENT_SOURCE_DIR}/../../../CommonComponents/HealthMonitor/include/*.hxx"
+		  "${CMAKE_CURRENT_SOURCE_DIR}/../../../CommonComponents/RebootHelpers/*.cpp"
+		  "${CMAKE_CURRENT_SOURCE_DIR}/../../../CommonComponents/RebootHelpers/include/*.hxx"
+		  "${CMAKE_CURRENT_SOURCE_DIR}/Images/*")
+
+idf_build_get_property(PROJECTNAME PROJECT_NAME)
+idf_build_get_property(PROJECTNUMBER PROJECT_VER)
+
+add_custom_command(OUTPUT Doxyfile
+		   DEPENDS Doxyfile.in 
+		   COMMAND ${CMAKE_CURRENT_SOURCE_DIR}/configdox.sh ${PROJECTNAME} ${PROJECTNUMBER} Doxyfile ${CMAKE_CURRENT_SOURCE_DIR}/Doxyfile.in)
+
+add_custom_command(OUTPUT Doxyfile.kit
+		   DEPENDS Doxyfile.kit.in
+		   COMMAND ${CMAKE_CURRENT_SOURCE_DIR}/configdox.sh ${PROJECTNAME} ${PROJECTNUMBER} Doxyfile.kit ${CMAKE_CURRENT_SOURCE_DIR}/Doxyfile.kit.in)
+
+add_custom_command(OUTPUT Revision.h
+		   DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/../components/Config/include/Revision.hxxout
+		   COMMAND ${CMAKE_CURRENT_SOURCE_DIR}/revision.sh ${CMAKE_CURRENT_SOURCE_DIR}/../components/Config/include/Revision.hxxout Revision.h
+		   )
+
+add_custom_command(OUTPUT header.tex
+		   DEPENDS Doxyfile.kit Doxyfile ${CMAKE_CURRENT_SOURCE_DIR}/header.sed
+		   COMMAND ${CMAKE_CURRENT_SOURCE_DIR}/makeHeaderTex.sh
+		   )
+
+add_custom_command(OUTPUT html/index.html latex/refman.tex
+		   DEPENDS Doxyfile ${SOURCES} header.tex
+		   COMMAND ${CMAKE_CURRENT_SOURCE_DIR}/doxy1.sh
+		  )
+
+add_custom_command(OUTPUT UserManual.pdf
+		   DEPENDS latex/refman.tex
+		   COMMAND ${CMAKE_CURRENT_SOURCE_DIR}/um.sh
+		  )
+
+add_custom_command(OUTPUT latex2/refman.tex
+		   DEPENDS Doxyfile.kit ${SOURCES} header.tex 
+		   COMMAND ${CMAKE_CURRENT_SOURCE_DIR}/doxy2.sh
+		  )
+
+add_custom_command(OUTPUT KitBooklet.pdf
+		   DEPENDS latex2/refman.tex
+		   COMMAND ${CMAKE_CURRENT_SOURCE_DIR}/kb.sh
+		  )
+
+add_custom_target(Documentation ALL
+		  DEPENDS UserManual.pdf KitBooklet.pdf)

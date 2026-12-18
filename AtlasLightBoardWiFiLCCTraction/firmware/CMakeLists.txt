@@ -62,3 +62,5 @@ if (NOT CONFIG_PARTITION_TABLE_CUSTOM)
     message(FATAL_ERROR "The custom partition table option is not enabled in menuconfig and is required for compilation.")
 endif()
 
+#include(doc/CMakeLists.txt)
+add_subdirectory(doc)

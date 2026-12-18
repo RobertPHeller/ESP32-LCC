@@ -906,11 +906,11 @@ WARN_LOGFILE           =
 # spaces. See also FILE_PATTERNS and EXTENSION_MAPPING
 # Note: If this tag is empty the current directory is searched.
 
-INPUT                  = ../main/AtlasLightBoardWiFiLCCTraction.cpp \
-                         kitbooklet.h \
-                         ../components/Config/include \
-                         ../components/OpenMRN/../../src/openlcb/ConfiguredTcpConnection.hxx \
-                         ../../../CommonComponents/NVSManager/include \
+INPUT                  = @SRCDIR@/../main/AtlasLightBoardWiFiLCCTraction.cpp \
+                         @SRCDIR@/kitbooklet.h \
+                         @SRCDIR@/../components/Config/include \
+                         @SRCDIR@/../components/OpenMRN/../../src/openlcb/ConfiguredTcpConnection.hxx \
+                         @SRCDIR@/../../../CommonComponents/NVSManager/include \
                          Revision.h
 
 # This tag can be used to specify the character encoding of the source files
@@ -1051,7 +1051,7 @@ EXAMPLE_RECURSIVE      = NO
 # that contain images that are to be included in the documentation (see the
 # \image command).
 
-IMAGE_PATH             = Images
+IMAGE_PATH             = @SRCDIR@/Images
 
 # The INPUT_FILTER tag can be used to specify a program that doxygen should
 # invoke to filter for each input file. Doxygen will invoke the filter program

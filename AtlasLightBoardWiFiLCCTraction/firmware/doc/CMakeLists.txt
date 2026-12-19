@@ -8,7 +8,7 @@
 #  Author        : $Author$
 #  Created By    : Robert Heller
 #  Created       : Fri Dec 18 11:59:23 2026
-#  Last Modified : <261218.2056>
+#  Last Modified : <261218.2106>
 #
 #  Description	
 #
@@ -91,7 +91,8 @@ add_custom_command(OUTPUT html/index.html latex/refman.tex
 
 add_custom_command(OUTPUT UserManual.pdf
 		   DEPENDS latex/refman.tex
-		   COMMAND ${CMAKE_CURRENT_SOURCE_DIR}/um.sh
+		   COMMAND make -C latex >usermanual.log
+		   COMMAND mv latex/refman.pdf ./UserManual.pdf
 		  )
 
 add_custom_command(OUTPUT latex2/refman.tex

@@ -8,7 +8,7 @@
 #  Author        : $Author$
 #  Created By    : Robert Heller
 #  Created       : Fri Dec 18 11:59:23 2026
-#  Last Modified : <261218.2106>
+#  Last Modified : <261218.2117>
 #
 #  Description	
 #
@@ -97,7 +97,9 @@ add_custom_command(OUTPUT UserManual.pdf
 
 add_custom_command(OUTPUT latex2/refman.tex
 		   DEPENDS Doxyfile.kit ${SOURCES} Revision.h header.tex 
-		   COMMAND ${CMAKE_CURRENT_SOURCE_DIR}/doxy2.sh
+	 	   COMMAND make -C latex2 >kitbooklet.log
+	 	   COMMAND pdfbook2 latex2/refman.pdf >pdfbook.log
+	 	   COMMAND mv latex2/refman-book.pdf ./KitBooklet.pdf
 		  )
 
 add_custom_command(OUTPUT KitBooklet.pdf

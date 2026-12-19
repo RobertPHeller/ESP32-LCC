@@ -8,7 +8,7 @@
 #  Author        : $Author$
 #  Created By    : Robert Heller
 #  Created       : Fri Dec 18 11:59:23 2026
-#  Last Modified : <261218.2043>
+#  Last Modified : <261218.2056>
 #
 #  Description	
 #
@@ -82,13 +82,11 @@ add_custom_command(OUTPUT header.tex
 		   COMMAND rm new_header.tex
 		   )
 
-
-#		   COMMAND ${CMAKE_CURRENT_SOURCE_DIR}/makeHeaderTex.sh
-
-
 add_custom_command(OUTPUT html/index.html latex/refman.tex
 		   DEPENDS Doxyfile ${SOURCES} Revision.h header.tex
-		   COMMAND ${CMAKE_CURRENT_SOURCE_DIR}/doxy1.sh
+		   COMMAND rm -rf html latex
+		   COMMAND doxygen Doxyfile >doxygen.log
+		   COMMAND cp ${CMAKE_CURRENT_SOURCE_DIR}/Images/*.png latex/
 		  )
 
 add_custom_command(OUTPUT UserManual.pdf

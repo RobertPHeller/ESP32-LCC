@@ -8,7 +8,7 @@
 #  Author        : $Author$
 #  Created By    : Robert Heller
 #  Created       : Fri Dec 18 11:59:23 2026
-#  Last Modified : <261218.1708>
+#  Last Modified : <261218.2040>
 #
 #  Description	
 #
@@ -70,7 +70,10 @@ add_custom_command(OUTPUT Doxyfile.kit
 
 add_custom_target(Revision.h 
 		   DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/../components/Config/include/Revision.hxxout
-		   COMMAND ${CMAKE_CURRENT_SOURCE_DIR}/revision.sh ${CMAKE_CURRENT_SOURCE_DIR}/../components/Config/include/Revision.hxxout Revision.h)
+	           COMMAND echo '/** @page Revision Build Revisions' > Revision.h
+	           COMMAND grep '^[[:space:]]*\"[^\"]*\",$$' ${CMAKE_CURRENT_SOURCE_DIR}/../components/Config/include/Revision.hxxout |sed 's/^[[:space:]]*\"/ * - /g'|sed 's/\",$$//g' >> Revision.h
+		   COMMAND echo '*/' >> Revision.h
+		   )
 
 add_custom_command(OUTPUT header.tex
 		   DEPENDS Doxyfile.kit Doxyfile ${CMAKE_CURRENT_SOURCE_DIR}/header.sed
